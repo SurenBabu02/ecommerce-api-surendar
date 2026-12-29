@@ -1,6 +1,9 @@
 .commerce-cart {
   padding: var(--spacing-large) 0;
   position: relative;
+
+  /* reserve space so the footer doesn't jump when the cart finishes loading */
+  min-height: 60vh;
 }
 
 .cart__notification {
@@ -24,6 +27,10 @@
 
 .cart__gift-options{
   margin-top: var(--spacing-medium);
+}
+
+.commerce-cart .free-shipping-message {
+  margin: var(--spacing-xsmall) 0 0;
 }
 
 .dropin-cart-item__footer {
