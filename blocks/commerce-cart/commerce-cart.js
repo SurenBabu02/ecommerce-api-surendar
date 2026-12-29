@@ -39,6 +39,7 @@ import {
   getProductLink,
   renderCartItemPromotions,
 } from '../../scripts/commerce.js';
+import createFreeShippingMessage from '../../scripts/components/free-shipping-message/free-shipping-message.js';
 
 export default async function decorate(block) {
   // Configuration
@@ -188,6 +189,10 @@ export default async function decorate(block) {
       enableRemoveItem: enableRemoveItem === 'true',
       undo: undo === 'true',
       slots: {
+        Heading: (ctx) => {
+          ctx.appendChild(createFreeShippingMessage());
+        },
+
         Thumbnail: (ctx) => {
           const { item, defaultImageProps } = ctx;
           const anchorWrapper = document.createElement('a');

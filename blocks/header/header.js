@@ -4,6 +4,7 @@ import { getCookie } from '@dropins/tools/lib.js';
 
 import { tryRenderAemAssetsImage } from '@dropins/tools/lib/aem/assets.js';
 import { getMetadata } from '../../scripts/aem.js';
+import { getTheme, toggleTheme } from '../../scripts/theme.js';
 import { loadFragment } from '../fragment/fragment.js';
 import {
   fetchPlaceholders,
@@ -234,6 +235,30 @@ export default async function decorate(block) {
   }
 
   const navTools = nav.querySelector('.nav-tools');
+
+  /** Theme toggle */
+  const themeToggle = document.createRange().createContextualFragment(`
+     <div class="theme-toggle-wrapper nav-tools-wrapper">
+       <button type="button" class="nav-theme-button" aria-label="Switch to dark theme" aria-pressed="false">
+         <svg class="icon-moon" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+         <svg class="icon-sun" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><path stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></svg>
+       </button>
+     </div>
+   `);
+
+  navTools.append(themeToggle);
+
+  const themeButton = navTools.querySelector('.nav-theme-button');
+  const syncThemeButton = () => {
+    const dark = getTheme() === 'dark';
+    themeButton.setAttribute('aria-pressed', String(dark));
+    themeButton.setAttribute('aria-label', dark ? 'Switch to light theme' : 'Switch to dark theme');
+  };
+  syncThemeButton();
+  themeButton.addEventListener('click', () => {
+    toggleTheme();
+    syncThemeButton();
+  });
 
   /** Wishlist */
   const wishlist = document.createRange().createContextualFragment(`
@@ -562,7 +587,7 @@ export default async function decorate(block) {
       authDropinContainer.style.display = 'block';
       authButton.innerHTML = `
         <svg width="25" height="25" viewBox="0 0 24 24" aria-label="My Account">
-          <g fill="none" stroke="#000000" stroke-width="1.5">
+          <g fill="none" stroke="currentColor" stroke-width="1.5">
             <circle cx="12" cy="6" r="4"></circle>
             <path d="M20 17.5c0 2.485 0 4.5-8 4.5s-8-2.015-8-4.5S7.582 13 12 13s8 2.015 8 4.5Z"></path>
           </g>

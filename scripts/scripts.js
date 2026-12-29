@@ -224,10 +224,9 @@ async function loadEager(doc) {
   }
 
   try {
-    /* if desktop (proxy for fast connection) or fonts already loaded, load fonts.css */
-    if (window.innerWidth >= 900 || sessionStorage.getItem('fonts-loaded')) {
-      loadFonts();
-    }
+    /* load fonts.css on all viewports so the web font is ready before the cart/PDP render; the
+       preloaded fonts prevent a late font swap, which causes layout shift on mobile */
+    loadFonts();
   } catch (e) {
     // do nothing
   }
@@ -239,6 +238,8 @@ async function loadEager(doc) {
  */
 async function loadLazy(doc) {
   loadHeader(doc.querySelector('body > header'));
+  // Footer doesn't depend on the sections, so don't make it wait for commerce blocks
+  loadFooter(doc.querySelector('body > footer'));
 
   const main = doc.querySelector('main');
   await loadSections(main);
@@ -246,8 +247,6 @@ async function loadLazy(doc) {
   const { hash } = window.location;
   const element = hash ? doc.getElementById(hash.substring(1)) : false;
   if (hash && element) element.scrollIntoView();
-
-  loadFooter(doc.querySelector('body > footer'));
 
   await loadCommerceLazy();
 

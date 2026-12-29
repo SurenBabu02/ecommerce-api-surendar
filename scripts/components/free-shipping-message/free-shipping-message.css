@@ -1,0 +1,18 @@
+.free-shipping-message {
+  margin: var(--spacing-small) 0;
+  padding: var(--spacing-small);
+  border-radius: var(--shape-border-radius-2);
+  background: var(--color-informational-200);
+  color: var(--color-neutral-800);
+  font: var(--type-body-2-strong-font);
+  letter-spacing: var(--type-body-2-strong-letter-spacing);
+}
+
+.free-shipping-message[hidden] {
+  display: none;
+}
+
+.free-shipping-message--reached {
+  background: var(--color-positive-200);
+  color: var(--color-positive-800);
+}

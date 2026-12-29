@@ -130,6 +130,36 @@
   --nav-height: 6.4rem;
 }
 
+/* dark theme: inverts the neutral/brand scales so every token-based component follows */
+[data-theme="dark"],
+[data-theme="dark"] .dropin-design {
+  color-scheme: dark;
+
+  --color-brand-300: #a0a0a0;
+  --color-brand-500: #d0d0d0;
+  --color-brand-600: #e0e0e0;
+  --color-brand-700: #f0f0f0;
+  --color-neutral-50: #121212;
+  --color-neutral-100: #1a1a1a;
+  --color-neutral-200: #222;
+  --color-neutral-300: #333;
+  --color-neutral-400: #444;
+  --color-neutral-500: #666;
+  --color-neutral-600: #8f8f8f;
+  --color-neutral-700: #b0b0b0;
+  --color-neutral-800: #e6e6e6;
+  --color-neutral-900: #f5f5f5;
+  --color-positive-200: #1f2b1e;
+  --color-positive-500: #7fb078;
+  --color-positive-800: #8fd08a;
+  --color-informational-200: #1f2240;
+  --color-informational-800: #9aa6f5;
+  --color-warning-200: #3a2a1a;
+  --color-warning-800: #f0a860;
+  --color-alert-200: #3a1f1f;
+  --color-alert-800: #f08a8a;
+}
+
 /* fallback font */
 @font-face {
   font-family: adobe-clean;

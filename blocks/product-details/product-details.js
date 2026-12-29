@@ -137,8 +137,12 @@ export default async function decorate(block) {
 
     CarouselMainImage: (ctx) => {
       if (ctx.mediaType === 'image') {
+        const zoomWrapper = document.createElement('div');
+        zoomWrapper.className = 'product-details__zoom';
+        enableHoverMagnifier(zoomWrapper);
         tryRenderAemAssetsImage(ctx, {
           ...imageSlotConfig(ctx),
+          wrapper: zoomWrapper,
         });
       }
     },
@@ -422,6 +426,33 @@ export default async function decorate(block) {
  * @param ctx - The context of the slot.
  * @returns The configuration for the image slot.
  */
+const ZOOM_SCALE = 2.5;
+
+// Zoom follows the cursor; touch/pen input is ignored so swiping the carousel still works.
+function enableHoverMagnifier(wrapper) {
+  const getImage = () => wrapper.querySelector('img');
+
+  wrapper.addEventListener('pointermove', (e) => {
+    if (e.pointerType !== 'mouse') return;
+    const img = getImage();
+    if (!img) return;
+    const rect = wrapper.getBoundingClientRect();
+    const x = ((e.clientX - rect.left) / rect.width) * 100;
+    const y = ((e.clientY - rect.top) / rect.height) * 100;
+    img.style.transformOrigin = `${x}% ${y}%`;
+    wrapper.classList.add('product-details__zoom--active');
+    img.style.transform = `scale(${ZOOM_SCALE})`;
+  });
+
+  const reset = () => {
+    const img = getImage();
+    wrapper.classList.remove('product-details__zoom--active');
+    if (img) img.style.transform = '';
+  };
+  wrapper.addEventListener('pointerleave', reset);
+  wrapper.addEventListener('pointercancel', reset);
+}
+
 function imageSlotConfig(ctx) {
   const { data, defaultImageProps } = ctx;
   return {
